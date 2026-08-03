@@ -7,15 +7,15 @@
 #   By: danicamp <danicamp@student.42porto.com>      +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/08/02 13:42:09 by danicamp            #+#    #+#            #
-#   Updated: 2026/08/02 14:51:11 by danicamp           ###   ########.fr      #
+#   Updated: 2026/08/03 18:32:34 by danicamp           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 from enum import Enum
+from datetime import datetime
 from pydantic import (
                       BaseModel,
                       Field,
-                      PastDatetime,
                       model_validator,
                       ValidationError
                      )
@@ -30,7 +30,7 @@ class ContactType(Enum):
 
 class AlienContact(BaseModel):
     contact_id: str = Field(min_length=5, max_length=15, pattern=r"^AC")
-    timestamp: PastDatetime
+    timestamp: datetime
     location: str = Field(min_length=3, max_length=100)
     contact_type: ContactType
     signal_strength: float = Field(ge=0.0, le=10.0)
@@ -75,7 +75,7 @@ if __name__ == "__main__":
         )
     except ValidationError as e:
         for error in e.errors():
-            print(f"{error}")
+            print(f"{error['msg']}")
 
     print("Alien Contact Log Validation")
     print("======================================")

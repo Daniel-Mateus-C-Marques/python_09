@@ -7,11 +7,12 @@
 #   By: danicamp <danicamp@student.42porto.com>      +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/08/01 13:24:26 by danicamp            #+#    #+#            #
-#   Updated: 2026/08/02 13:40:15 by danicamp           ###   ########.fr      #
+#   Updated: 2026/08/03 18:32:56 by danicamp           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
-from pydantic import BaseModel, Field, PastDatetime, ValidationError
+from pydantic import BaseModel, Field, ValidationError
+from datetime import datetime
 
 
 class Space_station(BaseModel):
@@ -20,7 +21,7 @@ class Space_station(BaseModel):
     crew_size: int = Field(ge=1, le=20)
     power_level: float = Field(ge=0.0, le=100.0)
     oxygen_level: float = Field(ge=0.0, le=100.0)
-    last_maintenance: PastDatetime = Field()
+    last_maintenance: datetime = Field()
     is_operational: bool = Field(default=True)
     notes: str = Field(max_length=200, default="")
 
